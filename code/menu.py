@@ -21,11 +21,11 @@ class Menu:
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             # sombra
-            self.menu_text(50, "BoMbA", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 73))
+            self.menu_text(50, "JuMp", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 73))
             self.menu_text(50, "TuDo", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 123))
 
             # texto principal
-            self.menu_text(50, "BoMbA", COLOR_WHITE, ((WIN_WIDTH / 2), 70))
+            self.menu_text(50, "JuMp", COLOR_WHITE, ((WIN_WIDTH / 2), 70))
             self.menu_text(50, "TuDo", COLOR_WHITE, ((WIN_WIDTH / 2), 120))
 
             # Check for all events
@@ -41,12 +41,21 @@ class Menu:
                     if event.key == pygame.K_RETURN:  # ENTER
                         return MENU_OPTION[menu_option]
 
+            # MENU OPTIONS:
             for i in range(len(MENU_OPTION)):
                 if i == menu_option:
-                    self.menu_text(20, MENU_OPTION[i], COLOR_YELLOW, ((WIN_WIDTH / 2), 200 + 25 * i))
+                    self.menu_text(20, MENU_OPTION[i], COLOR_YELLOW, ((WIN_WIDTH / 2), 165 + 24 * i))
                 else:
-                    self.menu_text(20, MENU_OPTION[i], COLOR_WHITE, ((WIN_WIDTH / 2), 200 + 25 * i))
+                    self.menu_text(20, MENU_OPTION[i], COLOR_WHITE, ((WIN_WIDTH / 2), 165 + 24 * i))
+
+            # CONTROLES (NÃO CLICÁVEIS)
+                    self.menu_text(16, "UP / SPACE - Jump", COLOR_WHITE, ((WIN_WIDTH / 2), 255))
+                    self.menu_text(16, "ENTER - Select", COLOR_WHITE, ((WIN_WIDTH / 2), 273))
+
             pygame.display.flip()
+            # CONTROLES (NÃO CLICÁVEIS)
+            self.menu_text(16,"UP / SPACE - Jump", COLOR_WHITE, ((WIN_WIDTH / 2), 170))
+            self.menu_text(16,"ENTER - Select", COLOR_WHITE, ((WIN_WIDTH / 2), 175))
 
     def menu_text(self, text_size: int, text: str, text_color: tuple, text_center_pos: tuple):
         text_font: Font = pygame.font.SysFont(name="Arial", size=text_size)

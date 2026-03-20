@@ -2,11 +2,14 @@
 COLOR_BLACK = (0,0,0)
 COLOR_WHITE = (255, 255, 255)
 COLOR_YELLOW = (255, 255, 128)
+COLOR_GRAY = (180, 180, 180)
 
 # M
-MENU_OPTION = ('NEW GAME',
-               'SCORE',
-               'EXIT')
+MENU_OPTION = (
+    'NEW GAME',
+    'SCORE',
+    'EXIT'
+)
 
 # W
 WIN_WIDTH = 576
