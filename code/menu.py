@@ -11,7 +11,7 @@ class Menu:
         self.window = window
         self.surf = pygame.image.load('./asset/backgroundMenu.png')
         self.rect = self.surf.get_rect(left=0, top=0)
-        # Redimensionar a imagem para o tamanho da janela
+        # Resize the image to fit the window size
         self.surf = pygame.transform.scale(self.surf, (WIN_WIDTH, WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
 
@@ -21,13 +21,13 @@ class Menu:
         pygame.mixer.music.play(-1)  # -1 faz a musica tocar nonstop
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
-            # sombra
-            self.menu_text(50, "JuMp", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 73))
-            self.menu_text(50, "TuDo", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 123))
+            # shade
+            self.menu_text(50, "Moose", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 73))
+            self.menu_text(50, "Jumps", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 123))
 
-            # texto principal
-            self.menu_text(50, "JuMp", COLOR_WHITE, ((WIN_WIDTH / 2), 70))
-            self.menu_text(50, "TuDo", COLOR_WHITE, ((WIN_WIDTH / 2), 120))
+            # main text
+            self.menu_text(50, "Moose", COLOR_WHITE, ((WIN_WIDTH / 2), 70))
+            self.menu_text(50, "Jumps", COLOR_WHITE, ((WIN_WIDTH / 2), 120))
 
             # Check for all events
             for event in pygame.event.get():
@@ -49,8 +49,8 @@ class Menu:
                 else:
                     self.menu_text(20, MENU_OPTION[i], COLOR_WHITE, ((WIN_WIDTH / 2), 165 + 24 * i))
 
-            # CONTROLES (NÃO CLICÁVEIS)
-            self.menu_text(16, "UP / SPACE - Jump  |  SPACE 2x - Double Jump", COLOR_WHITE, ((WIN_WIDTH / 2), 255))
+            # controls
+            self.menu_text(16, "UP / SPACE - Jump  |  SPACE 2x - Double Jump | LEFT / RIGHT - Move", COLOR_WHITE, ((WIN_WIDTH / 2), 255))
             self.menu_text(16, "ENTER - Select", COLOR_WHITE, ((WIN_WIDTH / 2), 273))
 
             pygame.display.flip()

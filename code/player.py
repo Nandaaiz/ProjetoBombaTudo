@@ -10,8 +10,7 @@ class Player:
 
         self.vel_y = 0
         self.gravity = 0.8
-        self.jump_strength = -13
-        self.double_jump_strength = -15
+        self.jump_strength = -15
 
         self.jump_count = 0
         self.max_jumps = 2
@@ -19,14 +18,14 @@ class Player:
 
     def jump(self):
         if self.jump_count < self.max_jumps:
-            self.vel_y = self.double_jump_strength
+            self.vel_y = self.jump_strength
             self.jump_count += 1
 
     def update(self, ground_y):
-        self.vel_y += self.gravity
-        self.rect.y += self.vel_y
+        self.vel_y += self.gravity #reducing velocity according to gravity
+        self.rect.y += self.vel_y #updatting position according to speed
 
-        # Player doesnt jump out of window
+        # Player does not jump out of window
         if self.rect.top < 0:
             self.rect.top = 0
             self.vel_y = 0
@@ -34,11 +33,12 @@ class Player:
         if self.rect.bottom >= ground_y:
             self.rect.bottom = ground_y
             self.vel_y = 0
-            self.jump_count = 0
+            self.jump_count = 0 #resets counter when on the ground
             self.on_ground = True
         else:
             self.on_ground = False
 
         self.hitbox.midbottom = self.rect.midbottom
+
     def draw(self, window):
         window.blit(self.image, self.rect)

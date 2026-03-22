@@ -34,25 +34,25 @@ class Level:
 
         self.obstacles = []
         self.spawn_timer = 0
-        self.spawn_delay = 2500  # aumentado para dar mais espaço entre spawns
+        self.spawn_delay = 2000  #time between one rock and another
 
         self.elapsed_time = 0
 
     def get_phase(self):
         if self.elapsed_time < 40:
-            return [3, 2]       # pedras pequenas
+            return [3, 2]       # small rocks
         elif self.elapsed_time < 50:
-            return [1, 0]       # pedras grandes
+            return [1, 0]       # medium and big rocks
         else:
-            return [0, 1, 2, 3] # todas
+            return [0, 1, 2, 3] # all rocks
 
     def spawn_enemy(self):
-        # escolhe a pedra baseada na fase
+        # chooses the rock based on the current phase
         phase = self.get_phase()
         index = random.choice(phase)
         image = self.rocks[index]
 
-        # velocidade baseada no tempo
+        # speed based on time
         if self.elapsed_time < 20:
             speed = random.randint(2, 3)
         elif self.elapsed_time < 35:
@@ -60,23 +60,23 @@ class Level:
         else:
             speed = random.randint(4, 5)
 
-        # posição inicial fora da tela
+        # initial position outside the screen
         spawn_x = WIN_WIDTH + 50
 
-        # se já existe pedra, controla o espaçamento
+        # controls the space between rocks
         if len(self.obstacles) > 0:
             last_enemy = self.obstacles[-1]
 
-            # as pedras que sao maiores precisam de maior espaçamento
-            if index in [0, 1]:  # pedras grandes
+            # bigger rocks need more distance from each other
+            if index in [0, 1]:  # big rocks
                 min_distance = 500
-            else:                # pedras pequenas
+            else:                # small rocks
                 min_distance = 400
 
-            # faz com que a proxima pedra nao nasça grudada na anterior
+            # ensures rocks spawn with enough space between them
             spawn_x = max(WIN_WIDTH + 50, last_enemy.rect.right + min_distance)
 
-        # cria a pedra
+        # creates the rocks
         enemy = Enemy(spawn_x, self.ground_y, image, speed)
         self.obstacles.append(enemy)
 
@@ -98,12 +98,21 @@ class Level:
                 self.spawn_timer = 0
                 self.spawn_enemy()
 
+            keys = pygame.key.get_pressed()
+            if keys[pygame.K_RIGHT]:
+                self.player.rect.x += 3
+            if keys[pygame.K_LEFT]:
+                self.player.rect.x -= 3
+                # prevents the player from going off screen
+                if self.player.rect.left < 0:
+                    self.player.rect.left = 0
+
             self.player.update(self.ground_y)
 
             for obs in self.obstacles:
                 obs.update()
 
-            # colisão = fim de jogo
+            # end of the game if the player hits a rock
             for obs in self.obstacles:
                 if self.player.hitbox.colliderect(obs.hitbox):
                     return "MENU"
@@ -113,11 +122,14 @@ class Level:
             # draw background
             self.window.blit(self.bg, (0, 0))
 
-
             # update player
             self.player.draw(self.window)
 
             for obs in self.obstacles:
                 obs.draw(self.window)
+
+            font = pygame.font.SysFont("Arial", 20)
+            time_text = font.render(f"Time: {int(self.elapsed_time)}s", True, (0, 0, 0))
+            self.window.blit(time_text, (10, 10))
 
             pygame.display.flip()
