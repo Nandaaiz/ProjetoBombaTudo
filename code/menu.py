@@ -22,12 +22,12 @@ class Menu:
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             # shade
-            self.menu_text(50, "Moose", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 73))
-            self.menu_text(50, "Jumps", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 123))
+            self.menu_text(50, "Jumping", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 73))
+            self.menu_text(50, "Moose", COLOR_BLACK, ((WIN_WIDTH / 2 + 3), 123))
 
             # main text
-            self.menu_text(50, "Moose", COLOR_WHITE, ((WIN_WIDTH / 2), 70))
-            self.menu_text(50, "Jumps", COLOR_WHITE, ((WIN_WIDTH / 2), 120))
+            self.menu_text(50, "Jumping", COLOR_WHITE, ((WIN_WIDTH / 2), 70))
+            self.menu_text(50, "Moose", COLOR_WHITE, ((WIN_WIDTH / 2), 120))
 
             # Check for all events
             for event in pygame.event.get():
