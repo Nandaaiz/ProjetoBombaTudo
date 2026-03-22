@@ -1,23 +1,24 @@
+import pygame
 import pygame.image
 from pygame import Surface, Rect
 from pygame.font import Font
 
-from code.const import (WIN_WIDTH, WIN_HEIGHT, COLOR_BLACK, COLOR_WHITE, MENU_OPTION, COLOR_YELLOW, COLOR_BLACK)
+from code.const import WIN_WIDTH, WIN_HEIGHT, COLOR_BLACK, COLOR_WHITE, MENU_OPTION, COLOR_YELLOW
 
 
 class Menu:
     def __init__(self, window):
         self.window = window
         self.surf = pygame.image.load('./asset/backgroundMenu.png')
-        self.rect = self.surf.get_rect(left=0,top=0)
+        self.rect = self.surf.get_rect(left=0, top=0)
         # Redimensionar a imagem para o tamanho da janela
-        self.surf = pygame.transform.scale(self.surf, (WIN_WIDTH, WIN_HEIGHT))  # Adicionando a escala
+        self.surf = pygame.transform.scale(self.surf, (WIN_WIDTH, WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
 
     def run(self, ):
         menu_option = 0
-        pygame.mixer_music.load('./asset/Menu.wav')
-        pygame.mixer_music.play(-1)  # -1 faz a musica tocar nonstop
+        pygame.mixer.music.load('./asset/menusong.wav')
+        pygame.mixer.music.play(-1)  # -1 faz a musica tocar nonstop
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             # sombra
@@ -49,13 +50,10 @@ class Menu:
                     self.menu_text(20, MENU_OPTION[i], COLOR_WHITE, ((WIN_WIDTH / 2), 165 + 24 * i))
 
             # CONTROLES (NÃO CLICÁVEIS)
-                    self.menu_text(16, "UP / SPACE - Jump", COLOR_WHITE, ((WIN_WIDTH / 2), 255))
-                    self.menu_text(16, "ENTER - Select", COLOR_WHITE, ((WIN_WIDTH / 2), 273))
+            self.menu_text(16, "UP / SPACE - Jump  |  SPACE 2x - Double Jump", COLOR_WHITE, ((WIN_WIDTH / 2), 255))
+            self.menu_text(16, "ENTER - Select", COLOR_WHITE, ((WIN_WIDTH / 2), 273))
 
             pygame.display.flip()
-            # CONTROLES (NÃO CLICÁVEIS)
-            self.menu_text(16,"UP / SPACE - Jump", COLOR_WHITE, ((WIN_WIDTH / 2), 170))
-            self.menu_text(16,"ENTER - Select", COLOR_WHITE, ((WIN_WIDTH / 2), 175))
 
     def menu_text(self, text_size: int, text: str, text_color: tuple, text_center_pos: tuple):
         text_font: Font = pygame.font.SysFont(name="Arial", size=text_size)

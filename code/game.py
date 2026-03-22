@@ -1,8 +1,11 @@
 import sys
+
 import pygame
-from code.menu import Menu
-from code.level import Level
+
 from code.const import WIN_WIDTH, WIN_HEIGHT, MENU_OPTION
+from code.level import Level
+from code.menu import Menu
+
 
 class Game:
     def __init__(self):
@@ -14,14 +17,11 @@ class Game:
             menu = Menu(self.window)
             menu_return = menu.run()
 
-            if menu_return == MENU_OPTION[0]:
+            if menu_return == MENU_OPTION[0]:   # NEW GAME
                 level = Level(self.window, 'Level1')
                 level.run()
 
-            elif menu_return == MENU_OPTION[1]:
-                pass
-
-            elif menu_return == MENU_OPTION[2]:
+            elif menu_return == MENU_OPTION[1]: # EXIT
                 pygame.quit()
                 quit()
 

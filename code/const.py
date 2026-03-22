@@ -7,7 +7,6 @@ COLOR_GRAY = (180, 180, 180)
 # M
 MENU_OPTION = (
     'NEW GAME',
-    'SCORE',
     'EXIT'
 )
 
