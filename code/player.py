@@ -22,10 +22,10 @@ class Player:
             self.jump_count += 1
 
     def update(self, ground_y):
-        self.vel_y += self.gravity #reducing velocity according to gravity
-        self.rect.y += self.vel_y #updatting position according to speed
+        self.vel_y += self.gravity  #reduz velocidade de acordo com a gravidade
+        self.rect.y += self.vel_y # atualiza a posicao de acordo com a velocidade
 
-        # Player does not jump out of window
+        # o jogador nao pula fora da tela
         if self.rect.top < 0:
             self.rect.top = 0
             self.vel_y = 0
@@ -33,7 +33,7 @@ class Player:
         if self.rect.bottom >= ground_y:
             self.rect.bottom = ground_y
             self.vel_y = 0
-            self.jump_count = 0 #resets counter when on the ground
+            self.jump_count = 0 #recomeca a contar quando esta no chao
             self.on_ground = True
         else:
             self.on_ground = False

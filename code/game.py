@@ -17,7 +17,7 @@ class Game:
             menu = Menu(self.window)
             menu_return = menu.run()
 
-            if menu_return == MENU_OPTION[0]:   # NEW GAME
+            if menu_return == MENU_OPTION[0]:   # novo jogo
                 level = Level(self.window, 'Level1')
                 level.run()
 

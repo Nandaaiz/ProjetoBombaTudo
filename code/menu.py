@@ -18,7 +18,7 @@ class Menu:
     def run(self, ):
         menu_option = 0
         pygame.mixer.music.load('./asset/menusong.wav')
-        pygame.mixer.music.play(-1)  # -1 faz a musica tocar nonstop
+        pygame.mixer.music.play(-1)  # -1 faz a musica tocar sem parar
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             # shade
@@ -32,8 +32,8 @@ class Menu:
             # Check for all events
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    pygame.quit()  # Close Window
-                    quit()  # end pygame
+                    pygame.quit()  # fecha a janela
+                    quit()  # finaliza o pygame
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_DOWN:  # DOWN KEY
                         menu_option = (menu_option + 1) % len(MENU_OPTION)
